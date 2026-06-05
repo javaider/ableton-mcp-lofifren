@@ -540,6 +540,24 @@ PERSONALITIES: Dict[str, Dict[str, Any]] = {
         "rhythm_pattern": [(0.5, 0.4), (1.5, 0.4), (2.5, 0.4), (3.5, 0.4)],
         "description": "Off-beat house bass — root-dominant, low register, lands on the upbeats, monophonic",
     },
+    # Extracted from a real .alc clip by scripts/extract_bass_pattern.py (v1).
+    # Engine-required scalars (velocity_range/walking_density/syncopation/
+    # ghost_note_chance) are kept so the unmodified bass engine can load it;
+    # velocity_range is derived from the clip, the rest are inert on the
+    # rhythm_pattern path. Notably this real pattern hits beats 1 and 3.
+    "house_deep": {
+        "role": "bass",
+        "name": "House Deep",
+        "range": (36, 44),                       # C2-G#2, the clip's own range
+        "register_preference": "low",
+        "chord_tone_priority": 0.5,              # root-dominance = clip root fraction
+        "velocity_range": (56, 56),              # flat in source — left flat, not widened
+        "walking_density": "low",                # engine-required; inert on rhythm path
+        "syncopation": 0.0,                      # engine-required; inert on rhythm path
+        "ghost_note_chance": 0.0,                # engine-required; inert on rhythm path
+        "rhythm_pattern": [(0.0, 0.25), (0.25, 0.25), (0.75, 0.25), (1.25, 0.25), (2.0, 0.25), (2.75, 0.25), (3.25, 0.25), (3.5, 0.25)],
+        "description": "Extracted deep-house bass (FM Deep House F Min) - 1/16-quantized rhythm, root-dominance 0.50",
+    },
 
     # ============== DRUMS ==============
 
@@ -845,6 +863,7 @@ BROWSER_HINTS: Dict[str, List[str]] = {
     "ray_brown":        ["upright bass", "double bass", "acoustic bass", "jazz bass", "bass"],
     "charles_mingus":   ["upright bass", "double bass", "acoustic bass", "bass"],
     "house":            ["bass", "sub bass", "analog bass", "synth bass", "house bass"],
+    "house_deep":       ["bass", "sub bass", "analog bass", "synth bass", "house bass"],
 
     # ===== drums (acoustic) =====
     "questlove":        ["drum rack", "acoustic kit", "vintage kit", "soul kit"],
